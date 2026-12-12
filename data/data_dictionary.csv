@@ -1,0 +1,44 @@
+dataset,column,meaning,type,unit,allowed_range_or_values,missing_value_code
+raw_segment_level_data,date,Service date recorded for the bus operation,date,calendar date,2024-07-29 to 2024-09-21,Blank or NA; none observed
+raw_segment_level_data,deviceid,On-board tracking device identifier,identifier,none,148 source identifiers; nominal code,Blank or NA; none observed
+raw_segment_level_data,direction,Trip direction code,category,none,1 or 2,Blank or NA; none observed
+raw_segment_level_data,segment,Ordinal stop-to-stop segment code,integer code,none,1 to 56,Blank or NA; none observed
+raw_segment_level_data,start_point,Source identifier of the segment's start stop,identifier,none,200 observed stop IDs; 101 to 20044,Blank or NA; none observed
+raw_segment_level_data,end_point,Source identifier of the segment's end stop,identifier,none,201 observed stop IDs; 101 to 20044,Blank or NA; none observed
+raw_segment_level_data,start_time,Timestamp when the bus begins the segment,datetime,local timestamp,2024-07-29 to 2024-09-21,Blank or NA; none observed
+raw_segment_level_data,run_time_in_seconds,Observed running time between segment start and stop arrival,numeric,seconds,0 to 19140 observed; analysis keeps 1 to 3600,Blank or NA; none observed
+raw_segment_level_data,dwell_time_in_seconds,Observed stop dwell time,numeric,seconds,0 to 19140 observed; long values retained,Blank or NA; none observed
+raw_segment_level_data,arrival_time,Timestamp when the bus arrives at the stop,datetime,local timestamp,2024-07-29 to 2024-09-21,Blank or NA; none observed
+raw_segment_level_data,departure_time,Timestamp when the bus departs the stop,datetime,local timestamp,2024-07-29 to 2024-09-21,Blank or NA; none observed
+raw_segment_level_data,trip_id,GTFS trip identifier,identifier,none,19769 unique nominal trip IDs,Blank or NA; none observed
+raw_segment_level_data,device_guid,Pseudonymous UUID of the tracking device,identifier,none,UUID string,Blank or NA; none observed
+raw_segment_level_data,start_guid,Pseudonymous UUID of the segment start stop,identifier,none,UUID string,Blank or NA; none observed
+raw_segment_level_data,end_guid,Pseudonymous UUID of the segment end stop,identifier,none,Blank or NA; none observed
+clean_aggregated_data,service_date,Service date of the grouped records,date,calendar date,2024-07-29 to 2024-09-21,Blank or NA; none
+clean_aggregated_data,route_number,GTFS public route short name,category,none,10; 12; 46,Blank or NA; none
+clean_aggregated_data,route_long_name,GTFS public route description,category,none,Two route names as published in GTFS,Blank or NA; none
+clean_aggregated_data,direction,Trip direction code,category,none,1 or 2,Blank or NA; none
+clean_aggregated_data,segment_number,Ordinal stop-to-stop segment code,integer code,none,1 to 56,Blank or NA; none
+clean_aggregated_data,start_stop_id,Source identifier of segment start stop,identifier,none,101 to 20044 observed,Blank or NA; none
+clean_aggregated_data,end_stop_id,Source identifier of segment end stop,identifier,none,101 to 20044 observed,Blank or NA; none
+clean_aggregated_data,time_period,Whether start time falls in a defined peak window,category,none,peak or off_peak; peak is 08:30-09:00 and 18:30-19:00,Blank or NA; none
+clean_aggregated_data,observation_count,Number of valid bus segment events in group,integer,count,1 to 83,Blank or NA; none
+clean_aggregated_data,median_run_time_seconds,Median observed segment running time; primary target for H0-1,numeric,seconds,1 to 3558 observed after filter,Blank or NA; none
+clean_aggregated_data,mean_run_time_seconds,Mean observed segment running time,numeric,seconds,1 to 3558 observed after filter,Blank or NA; none
+clean_aggregated_data,median_dwell_time_seconds,Median observed dwell time at stop,numeric,seconds,0 to 3259 observed,Blank or NA; none
+clean_aggregated_data,mean_dwell_time_seconds,Mean observed dwell time at stop,numeric,seconds,0 to 3259 observed,Blank or NA; none
+clean_aggregated_data,positive_dwell_count,Count of events with dwell time greater than zero,integer,count,0 to observation_count; maximum 83,Blank or NA; none
+clean_aggregated_data,zero_dwell_count,Count of events with dwell time equal to zero,integer,count,0 to observation_count; maximum 41,Blank or NA; none
+clean_aggregated_data,positive_dwell_share,Share of events with dwell time greater than zero; target for H0-2,numeric,proportion,0 to 1 inclusive,Blank or NA; none
+gtfs_reference:routes.txt,route_id,GTFS route identifier,identifier,none,UUID string,Blank or NA; not used as final target
+gtfs_reference:routes.txt,agency_id,GTFS agency identifier,identifier,none,CTS in source file,Blank or NA; not used as final target
+gtfs_reference:routes.txt,route_long_name,Public-facing route description,category,none,Route description string,Blank or NA; not used as final target
+gtfs_reference:routes.txt,route_type,GTFS transit mode code,category,none,3 for bus,Blank or NA; not used as final target
+gtfs_reference:routes.txt,route_short_name,Public route number,category,none,10; 12; 46,Blank or NA; not used as final target
+gtfs_reference:trips.txt,route_id,GTFS route identifier for this trip,identifier,none,UUID string,Blank or NA; none observed
+gtfs_reference:trips.txt,service_id,GTFS service calendar identifier,identifier,none,Service-date string,Blank or NA; none observed
+gtfs_reference:trips.txt,trip_id,GTFS trip identifier,identifier,none,19769 unique nominal trip IDs,Blank or NA; none observed
+gtfs_reference:trips.txt,direction_id,GTFS direction code,category,none,1 or 2,Blank or NA; none observed
+gtfs_reference:trips.txt,start_time,GTFS trip start time,datetime,time of day,04:00 to 23:00 approximately,Blank or NA; none observed
+gtfs_reference:trips.txt,end_time,GTFS trip end time,datetime,time of day,04:00 to 23:00 approximately,Blank or NA; none observed
+gtfs_reference:trips.txt,vehicle_id,GTFS vehicle identifier,identifier,none,UUID string,Blank or NA; none observed

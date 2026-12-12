@@ -1,0 +1,90 @@
+{
+  "case": "Astana bus peak-period running-time bottleneck",
+  "analysis_window": [
+    "2024-07-29",
+    "2024-09-21"
+  ],
+  "peak_windows_local_time": [
+    "08:30-09:00",
+    "18:30-19:00"
+  ],
+  "audit": {
+    "raw_rows": 785976,
+    "raw_columns": 15,
+    "raw_exact_duplicate_rows": 0,
+    "raw_missing_by_column": {
+      "date": 0,
+      "deviceid": 0,
+      "direction": 0,
+      "segment": 0,
+      "start_point": 0,
+      "end_point": 0,
+      "start_time": 0,
+      "run_time_in_seconds": 0,
+      "dwell_time_in_seconds": 0,
+      "arrival_time": 0,
+      "departure_time": 0,
+      "trip_id": 0,
+      "device_guid": 0,
+      "start_guid": 0,
+      "end_guid": 0
+    },
+    "unmatched_route_rows": 0,
+    "run_timestamp_mismatches_over_2s": 0,
+    "dwell_timestamp_mismatches_over_2s": 0,
+    "removed_nonpositive_run_rows": 925,
+    "removed_run_over_3600_seconds_rows": 105,
+    "clean_event_rows": 784946,
+    "dwell_over_1800_seconds_retained": 2681,
+    "date_min": "2024-07-29",
+    "date_max": "2024-09-21",
+    "date_count": 55,
+    "trip_count": 19769,
+    "route_numbers": [
+      "10",
+      "12",
+      "46"
+    ],
+    "peak_event_rows": 49342,
+    "off_peak_event_rows": 735604
+  },
+  "clean_dataset_rows": 86042,
+  "clean_dataset_columns": 16,
+  "hypothesis_1_running_time": {
+    "n_matched_dates": 54,
+    "n_matched_segment_days": 12894,
+    "peak_daily_mean_of_segment_medians": 100.53020161397859,
+    "off_peak_daily_mean_of_segment_medians": 87.73449316765893,
+    "mean_paired_difference": 12.795708446319699,
+    "relative_difference_percent": 14.58458125684655,
+    "ci95_difference": [
+      10.0032366906932,
+      15.588180201946198
+    ],
+    "t_statistic": 9.190761167681986,
+    "p_value": 1.4773159229669808e-12
+  },
+  "hypothesis_2_positive_dwell_share": {
+    "peak_positive_dwell_share": 0.9478740221312472,
+    "off_peak_positive_dwell_share": 0.9410960244914384,
+    "difference_percentage_points": 0.6777997639808797,
+    "contingency_table": {
+      "peak_zero": 2572,
+      "peak_positive": 46770,
+      "off_peak_zero": 43330,
+      "off_peak_positive": 692274
+    },
+    "chi_square": 38.58349229193322,
+    "degrees_of_freedom": 1,
+    "chi_square_p_value": 5.246075804923422e-10,
+    "minimum_expected_cell_count": 2885.4169382352416,
+    "cluster_sensitivity_n_dates": 55,
+    "cluster_sensitivity_mean_difference_percentage_points": 0.6011914478200603,
+    "cluster_sensitivity_ci95_percentage_points": [
+      0.22295245744920533,
+      0.9794304381909154
+    ],
+    "cluster_sensitivity_p_value": 0.002393271212628262
+  },
+  "interpretation": "Peak windows are associated with longer running time on matched route-direction-segment units. Positive dwell occurrence is also higher, but the difference is small in absolute terms. These observational associations do not identify road traffic as the sole cause."
+}
