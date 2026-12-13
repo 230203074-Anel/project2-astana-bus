@@ -8,18 +8,33 @@ Astana’s congestion creates a service-planning problem for **City Transportati
 
 The process is: **dispatch → bus runs between stops → stop dwell/boarding → destination**. The tested bottleneck is the **stop-to-stop running step during peak windows**. It is a specific operating stage, not “the whole transport system.” The public GPS-derived dataset covers three high-frequency routes, including routes 10 and 12, and records observed running and dwell times for 19,769 trips. [5]
 
+### Public evidence behind the case
+
+| Public source | What it supports | What it does not establish |
+|---|---|---|
+| [1] CTS official activity page | CTS's passenger-transport dispatch centre, intelligent transport system, route changes and bus-lane activity: the operating context for a schedule-planning case. | It does not report the measured peak/off-peak difference in this analysis. |
+| [2] The Astana Times, reporting Numbeo's traffic index | City-level congestion context: the article reports Astana's index score and average commute time. | It is not a bus-specific or stop-segment travel-time measurement. |
+| [4] EconomyKZ | Reports daily traffic queues and gives the 08:30–09:00 and 18:30–19:00 rush-hour intervals used to define this analysis's peak windows. | It is a published commentary, not direct sensor evidence about routes 10, 12 or 46. |
+| [3] The Astana Times | Reports rising public-transport ridership, adding demand context for service planning. | It does not identify the running-time bottleneck measured here. |
+
+These are public sources with distinct roles; in particular, [1], [2] and [4] document the company/transport context and the city rush-hour problem. The specific **+12.80-second** estimate is this project's own calculation from the public GPS-derived records, not a figure claimed by those context sources. The dataset paper [5] and Zenodo record [6] establish provenance and availability of the underlying data; they refer to the same dataset, so they are not presented as two independent measurements of the result.
+
 ## Hypotheses and tests
 
-Peak windows were fixed before looking at test results: **08:30–09:00 and 18:30–19:00 local time**. A segment event is classified by its start time. Other observed operating times are the comparison group.
+The two peak windows are **08:30–09:00 and 18:30–19:00 local time**, matching the publicly reported rush-hour intervals in [4]. They are fixed for this analysis rather than optimized to maximize the observed difference. A segment event is classified by its start time; all other observed operating times form the comparison group.
 
 | Pair | H₀ | H₁ | Test and unit |
 |---|---|---|---|
 | 1. Running time | The mean daily median segment running time is the same in peak and off-peak periods for route-direction-segment units observed in both periods. | The paired mean differs. | Two-sided paired t-test across 54 service dates; segment medians matched within the same date, route, direction and segment. |
 | 2. Stop dwell occurrence | The share of stop events with dwell time greater than zero is the same in peak and off-peak periods. | The share differs. | Pearson chi-square on the 2×2 period-by-dwell table. A paired day-level rate test is reported as a clustering sensitivity check. |
 
-At α = 0.05, H₀ is rejected for both pairs. For pair 1, the daily mean of matched segment medians was 100.53 seconds at peak and 87.73 seconds off-peak. The estimated difference was +12.80 seconds, or +14.6%, with a 95% confidence interval of 10.00–15.59 seconds (t = 9.19, p = 1.48×10⁻¹²). For pair 2, positive dwell occurred in 94.79% of peak events and 94.11% of off-peak events (difference +0.68 pp; χ² = 38.58, df = 1, p = 5.25×10⁻¹⁰). A paired comparison of daily rates also found a +0.60 pp difference (95% CI: 0.22–0.98; p = 0.0024).
+Both hypotheses are **two-sided** and evaluated at **α = 0.05**. Formally, pair 1 tests H₀: μ_d = 0 versus H₁: μ_d ≠ 0, where d is the service-date peak-minus-off-peak difference; pair 2 tests H₀: p_peak = p_off_peak versus H₁: p_peak ≠ p_off_peak. For pair 1, the inferential unit is the service date, not each individual bus event: within each date, peak and off-peak medians are matched on route, direction and segment, then averaged across the matched units. The paired t-test uses the 54 dates with both periods represented. It assumes the date-level paired differences are independent and approximately normally distributed; adjacent service dates may still have temporal dependence, which this analysis does not model with a time-series covariance estimator.
 
-The event-level chi-square test treats rows as independent, although events are clustered by date, route and segment. The day-level sensitivity check has a larger unit of analysis and points in the same direction. Statistical significance does not establish a large operational effect: the dwell-share difference is less than one percentage point.
+For pair 2, the Pearson chi-square is an event-level comparison of the share of events with positive dwell. Its independent-row assumption is imperfect because events repeat by date, route and segment; therefore its very small event-level p-value is not treated as the only evidence. The sensitivity check first computes one peak-minus-off-peak share difference per service date and tests those 55 paired daily differences. This reduces within-day pseudo-replication but does not fully model every route/segment or temporal dependence. The effect size and this limitation are reported alongside the p-values. Neither test identifies a causal effect of road congestion.
+
+At α = 0.05, H₀ is rejected for both pairs. For pair 1, the daily mean of matched segment medians was 100.53 seconds at peak and 87.73 seconds off-peak. The estimated difference was +12.80 seconds, or +14.6%, with a 95% confidence interval of 10.00–15.59 seconds (t = 9.19, p = 1.48×10⁻¹²). For pair 2, positive dwell occurred in 94.79% of peak events and 94.11% of off-peak events (difference +0.68 pp; χ² = 38.58, df = 1, p = 5.25×10⁻¹⁰). A one-sample t-test on the 55 paired daily rate differences also found +0.60 pp (95% CI: 0.22–0.98; p = 0.0024).
+
+The dwell-share difference is statistically detectable but small (less than one percentage point); statistical significance should not be read as a large operational effect.
 
 ![Peak and off-peak running-time and positive-dwell comparison](figures/peak_vs_offpeak.png)
 
