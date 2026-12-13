@@ -78,6 +78,13 @@ project2-astana-bus/
 
 ## References
 
+1. [City Transportation Systems LLP — Company Activities](https://cts.gov.kz/company/activities/)
+2. [The Astana Times — Kazakhstan Ranks 44th Globally in Traffic Congestion Index](https://astanatimes.com/2025/10/kazakhstan-ranks-44th-globally-in-traffic-congestion-index/)
+3. [The Astana Times — Astana Sees Record Growth in Public Transport Use](https://astanatimes.com/2025/12/astana-sees-record-growth-in-public-transport-use-reaching-1-1-million-daily-trips/)
+4. [EconomyKZ — Solving Astana's Traffic Woes with Shuttle Buses](https://economykz.org/en/solving-astanas-traffic-woes-with-shuttle-buses/)
+5. [Mansurova et al. — From Raw GPS to GTFS: A Real-World Open Dataset for Bus Travel Time Prediction](https://www.mdpi.com/2306-5729/10/8/119)
+6. [Zenodo — Astana bus segment-level and GTFS data, version 1](https://doi.org/10.5281/zenodo.15769359)
+
 [1]: https://cts.gov.kz/company/activities/ "City Transportation Systems LLP, Company Activities"
 [2]: https://astanatimes.com/2025/10/kazakhstan-ranks-44th-globally-in-traffic-congestion-index/ "The Astana Times, Kazakhstan Ranks 44th Globally in Traffic Congestion Index"
 [3]: https://astanatimes.com/2025/12/astana-sees-record-growth-in-public-transport-use-reaching-1-1-million-daily-trips/ "The Astana Times, Astana Sees Record Growth in Public Transport Use"
